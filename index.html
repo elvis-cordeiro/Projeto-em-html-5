@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>InfoStore - Sistema de Gestão</title>
+  <link rel="icon" type="image/png" href="imagem 1.png">
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,11 +24,7 @@
         <!-- Topo Escuro com Logo e Ícone -->
         <header class="login-header">
           <div class="header-icon-circle">
-            <svg class="icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-            </svg>
+            <img src="imagem 1.png" alt="Logo Tech Info" class="icon-monitor">
           </div>
           <h1 class="brand-title">InfoStore</h1>
           <p class="brand-subtitle">Sistema de Gestão</p>
@@ -111,11 +108,7 @@
       <aside id="app-sidebar" class="app-sidebar">
         <div class="sidebar-header">
           <div class="sidebar-brand">
-            <svg class="icon-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-            </svg>
+            <img src="imagem 1.png" alt="Logo Tech Info" class="icon-brand">
             <span class="brand-name">InfoStore</span>
           </div>
           <button id="close-sidebar-btn" class="close-sidebar-btn" aria-label="Fechar menu">
@@ -257,7 +250,7 @@
                     <line x1="12" y1="22.08" x2="12" y2="12"></line>
                   </svg>
                 </div>
-                <div class="metric-value">5</div>
+                <div class="metric-value" id="dashboard-produtos-count">7</div>
                 <div class="metric-label">Produtos</div>
               </div>
 
@@ -269,7 +262,7 @@
                     <line x1="2" y1="10" x2="22" y2="10"></line>
                   </svg>
                 </div>
-                <div class="metric-value">3</div>
+                <div class="metric-value" id="dashboard-vendas-count">4</div>
                 <div class="metric-label">Vendas</div>
               </div>
 
@@ -351,7 +344,7 @@
                 <button class="btn-text-action" onclick="appNavigation.switchTab('vendas-view')">Ver todas</button>
               </div>
 
-              <div class="sales-list">
+              <div class="sales-list" id="dashboard-vendas-list">
                 
                 <div class="sale-item">
                   <div class="sale-info">
@@ -546,49 +539,134 @@
                     <tr>
                       <th>PRODUTO</th>
                       <th>CATEGORIA</th>
-                      <th>PREÇO</th>
+                      <th>CUSTO</th>
+                      <th>PREÇO (+50%)</th>
                       <th>ESTOQUE</th>
+                      <th>VALOR EM ESTOQUE</th>
                       <th>STATUS</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td class="font-medium">Notebook Dell Inspiron</td>
+                    <tr data-custo="2600" data-estoque="12">
+                      <td>
+                        <div class="product-cell">
+                          <img src="produtos/notebook.jpg" alt="Notebook Dell Inspiron" class="product-thumb">
+                          <span class="font-medium">Notebook Dell Inspiron</span>
+                        </div>
+                      </td>
                       <td class="text-secondary">Notebooks</td>
-                      <td class="font-medium">R$ 3.899,00</td>
+                      <td class="text-secondary">R$ 2.600,00</td>
+                      <td class="font-medium">R$ 3.900,00</td>
                       <td><span class="stock-pill stock-warning">12 un</span></td>
+                      <td class="font-medium text-primary-val">R$ 46.800,00</td>
                       <td><span class="status-badge badge-active">Ativo</span></td>
                     </tr>
-                    <tr>
-                      <td class="font-medium">Monitor LG 27" 4K</td>
+                    <tr data-custo="1300" data-estoque="8">
+                      <td>
+                        <div class="product-cell">
+                          <img src="produtos/monitor.jpg" alt="Monitor LG 27&quot; 4K" class="product-thumb">
+                          <span class="font-medium">Monitor LG 27" 4K</span>
+                        </div>
+                      </td>
                       <td class="text-secondary">Monitores</td>
-                      <td class="font-medium">R$ 1.949,00</td>
+                      <td class="text-secondary">R$ 1.300,00</td>
+                      <td class="font-medium">R$ 1.950,00</td>
                       <td><span class="stock-pill stock-danger">8 un</span></td>
+                      <td class="font-medium text-primary-val">R$ 15.600,00</td>
                       <td><span class="status-badge badge-active">Ativo</span></td>
                     </tr>
-                    <tr>
-                      <td class="font-medium">Teclado Mecânico Redragon</td>
+                    <tr data-custo="190" data-estoque="25">
+                      <td>
+                        <div class="product-cell">
+                          <img src="produtos/teclado.jpg" alt="Teclado Mecânico Redragon" class="product-thumb">
+                          <span class="font-medium">Teclado Mecânico Redragon</span>
+                        </div>
+                      </td>
                       <td class="text-secondary">Periféricos</td>
-                      <td class="font-medium">R$ 289,90</td>
+                      <td class="text-secondary">R$ 190,00</td>
+                      <td class="font-medium">R$ 285,00</td>
                       <td><span class="stock-pill stock-warning">25 un</span></td>
+                      <td class="font-medium text-primary-val">R$ 7.125,00</td>
                       <td><span class="status-badge badge-active">Ativo</span></td>
                     </tr>
-                    <tr>
-                      <td class="font-medium">Mouse Logitech MX Master</td>
+                    <tr data-custo="330" data-estoque="0">
+                      <td>
+                        <div class="product-cell">
+                          <img src="produtos/mouse.jpg" alt="Mouse Logitech MX Master" class="product-thumb">
+                          <span class="font-medium">Mouse Logitech MX Master</span>
+                        </div>
+                      </td>
                       <td class="text-secondary">Periféricos</td>
-                      <td class="font-medium">R$ 499,00</td>
+                      <td class="text-secondary">R$ 330,00</td>
+                      <td class="font-medium">R$ 495,00</td>
                       <td><span class="stock-pill stock-critical">0 un</span></td>
+                      <td class="font-medium text-primary-val">R$ 0,00</td>
                       <td><span class="status-badge badge-inactive">Inativo</span></td>
                     </tr>
-                    <tr>
-                      <td class="font-medium">SSD Kingston 1TB NVMe</td>
+                    <tr data-custo="260" data-estoque="30">
+                      <td>
+                        <div class="product-cell">
+                          <img src="produtos/ssd.svg" alt="SSD Kingston 1TB NVMe" class="product-thumb">
+                          <span class="font-medium">SSD Kingston 1TB NVMe</span>
+                        </div>
+                      </td>
                       <td class="text-secondary">Armazenamento</td>
-                      <td class="font-medium">R$ 389,00</td>
+                      <td class="text-secondary">R$ 260,00</td>
+                      <td class="font-medium">R$ 390,00</td>
                       <td><span class="stock-pill stock-safe">30 un</span></td>
+                      <td class="font-medium text-primary-val">R$ 11.700,00</td>
+                      <td><span class="status-badge badge-active">Ativo</span></td>
+                    </tr>
+                    <tr data-custo="800" data-estoque="15">
+                      <td>
+                        <div class="product-cell">
+                          <img src="produtos/processador.jpg" alt="Processador AMD Ryzen 7 5700X" class="product-thumb">
+                          <span class="font-medium">Processador AMD Ryzen 7 5700X</span>
+                        </div>
+                      </td>
+                      <td class="text-secondary">Processadores</td>
+                      <td class="text-secondary">R$ 800,00</td>
+                      <td class="font-medium">R$ 1.200,00</td>
+                      <td><span class="stock-pill stock-warning">15 un</span></td>
+                      <td class="font-medium text-primary-val">R$ 18.000,00</td>
+                      <td><span class="status-badge badge-active">Ativo</span></td>
+                    </tr>
+                    <tr data-custo="1400" data-estoque="6">
+                      <td>
+                        <div class="product-cell">
+                          <img src="produtos/placa_video.jpg" alt="Placa de Vídeo RTX 4060 8GB" class="product-thumb">
+                          <span class="font-medium">Placa de Vídeo RTX 4060 8GB</span>
+                        </div>
+                      </td>
+                      <td class="text-secondary">Placas de Vídeo</td>
+                      <td class="text-secondary">R$ 1.400,00</td>
+                      <td class="font-medium">R$ 2.100,00</td>
+                      <td><span class="stock-pill stock-danger">6 un</span></td>
+                      <td class="font-medium text-primary-val">R$ 12.600,00</td>
                       <td><span class="status-badge badge-active">Ativo</span></td>
                     </tr>
                   </tbody>
                 </table>
+              </div>
+
+              <!-- Resumo da soma de todos os valores em estoque -->
+              <div class="inventory-summary-bar" id="produtos-resumo-estoque">
+                <div class="summary-stat">
+                  <span class="summary-label">Unidades em Estoque</span>
+                  <strong class="summary-value" id="summary-total-unidades">96 un</strong>
+                </div>
+                <div class="summary-stat">
+                  <span class="summary-label">Custo Total em Estoque</span>
+                  <strong class="summary-value" id="summary-total-custo">R$ 74.550,00</strong>
+                </div>
+                <div class="summary-stat">
+                  <span class="summary-label">Lucro Estimado (+50%)</span>
+                  <strong class="summary-value summary-profit" id="summary-total-lucro">R$ 37.275,00</strong>
+                </div>
+                <div class="summary-stat summary-stat-highlight">
+                  <span class="summary-label">Valor Total em Estoque</span>
+                  <strong class="summary-value" id="summary-total-estoque">R$ 111.825,00</strong>
+                </div>
               </div>
             </div>
           </section>
@@ -663,7 +741,7 @@
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <input type="text" id="filter-vendas" placeholder="Buscar venda por cliente ou ID...">
+                <input type="text" id="filter-vendas" placeholder="Buscar venda por cliente, produto, pagamento ou ID...">
               </div>
               <button class="btn-primary-action" onclick="appModal.open('venda')">
                 <span>+ Registrar Venda</span>
@@ -677,6 +755,8 @@
                     <tr>
                       <th>PEDIDO</th>
                       <th>CLIENTE</th>
+                      <th>PRODUTOS</th>
+                      <th>PAGAMENTO</th>
                       <th>DATA</th>
                       <th>VALOR</th>
                       <th>STATUS</th>
@@ -686,6 +766,8 @@
                     <tr>
                       <td class="font-medium">#VD-1049</td>
                       <td>Ana Souza</td>
+                      <td class="text-secondary">Notebook Dell Inspiron (1x)</td>
+                      <td><span class="payment-badge">Cartão de Crédito</span></td>
                       <td class="text-secondary">15/05/2024</td>
                       <td class="font-medium">R$ 3.299,90</td>
                       <td><span class="status-badge badge-completed">Concluída</span></td>
@@ -693,6 +775,8 @@
                     <tr>
                       <td class="font-medium">#VD-1050</td>
                       <td>Bruno Lima</td>
+                      <td class="text-secondary">Monitor LG 27" 4K (1x)</td>
+                      <td><span class="payment-badge">PIX</span></td>
                       <td class="text-secondary">16/05/2024</td>
                       <td class="font-medium">R$ 3.799,80</td>
                       <td><span class="status-badge badge-completed">Concluída</span></td>
@@ -700,6 +784,8 @@
                     <tr>
                       <td class="font-medium">#VD-1051</td>
                       <td>Diego Nunes</td>
+                      <td class="text-secondary">Teclado Mecânico Redragon (1x)</td>
+                      <td><span class="payment-badge">Boleto Bancário</span></td>
                       <td class="text-secondary">17/05/2024</td>
                       <td class="font-medium">R$ 349,90</td>
                       <td><span class="status-badge badge-pending">Pendente</span></td>
@@ -707,6 +793,8 @@
                     <tr>
                       <td class="font-medium">#VD-1052</td>
                       <td>Elena Prado</td>
+                      <td class="text-secondary">Processador AMD Ryzen 7 5700X (1x)</td>
+                      <td><span class="payment-badge">Cartão de Débito</span></td>
                       <td class="text-secondary">18/05/2024</td>
                       <td class="font-medium">R$ 1.289,70</td>
                       <td><span class="status-badge badge-completed">Concluída</span></td>
@@ -734,14 +822,117 @@
         <button id="modal-close-btn" class="modal-close" aria-label="Fechar">✕</button>
       </div>
       <div class="modal-body" id="modal-body">
-        <p>Preencha os campos para cadastrar um novo item no sistema:</p>
-        <div class="form-group" style="margin-top: 14px;">
-          <label class="form-label">Identificação / Nome</label>
-          <input type="text" class="form-input" id="modal-input-name" placeholder="Digite o nome...">
+        <div id="modal-generic-fields">
+          <p>Preencha os campos para cadastrar um novo item no sistema:</p>
+          <div class="form-group" style="margin-top: 14px;">
+            <label class="form-label">Identificação / Nome</label>
+            <input type="text" class="form-input" id="modal-input-name" placeholder="Digite o nome...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Detalhes / Descrição</label>
+            <input type="text" class="form-input" id="modal-input-detail" placeholder="Informação adicional...">
+          </div>
         </div>
-        <div class="form-group">
-          <label class="form-label">Detalhes / Descrição</label>
-          <input type="text" class="form-input" id="modal-input-detail" placeholder="Informação adicional...">
+
+        <div id="modal-produto-fields" class="hidden">
+          <div class="product-upload-row">
+            <img id="produto-imagem-preview" src="produtos/produto-padrao.svg" alt="Pré-visualização do produto" class="product-preview-img">
+            <div class="product-upload-info">
+              <label for="produto-imagem-input" class="form-label" style="margin-bottom: 4px;">Imagem do Produto</label>
+              <input type="file" id="produto-imagem-input" accept="image/*" class="file-input-compact">
+              <span class="upload-hint">Escolha uma foto (PNG/JPG) ou use a imagem padrão.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="produto-nome-input" class="form-label">Nome do Produto</label>
+            <input type="text" class="form-input" id="produto-nome-input" placeholder="Ex: Processador Intel Core i7">
+          </div>
+
+          <div class="form-group">
+            <label for="produto-categoria-input" class="form-label">Categoria</label>
+            <select class="form-input" id="produto-categoria-input">
+              <option value="Processadores">Processadores</option>
+              <option value="Placas de Vídeo">Placas de Vídeo</option>
+              <option value="Notebooks">Notebooks</option>
+              <option value="Monitores">Monitores</option>
+              <option value="Periféricos">Periféricos</option>
+              <option value="Armazenamento">Armazenamento</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+
+          <div class="modal-grid-2">
+            <div class="form-group">
+              <label for="produto-custo-input" class="form-label">Custo (R$)</label>
+              <input type="number" class="form-input" id="produto-custo-input" placeholder="0,00" min="0" step="0.01">
+            </div>
+            <div class="form-group">
+              <label for="produto-estoque-input" class="form-label">Qtd. em Estoque</label>
+              <input type="number" class="form-input" id="produto-estoque-input" placeholder="1" min="0" step="1" value="1">
+            </div>
+          </div>
+
+          <div class="calc-preview-box">
+            <div class="calc-row">
+              <span>Preço de Venda (+50% lucro):</span>
+              <strong id="produto-preco-calculado">R$ 0,00</strong>
+            </div>
+            <div class="calc-row">
+              <span>Lucro por unidade (50%):</span>
+              <span id="produto-lucro-calculado" class="calc-profit-text">R$ 0,00</span>
+            </div>
+            <div class="calc-row calc-row-total">
+              <span>Valor total deste item em estoque:</span>
+              <strong id="produto-total-calculado">R$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="modal-venda-fields" class="hidden">
+          <div class="form-group">
+            <label for="venda-cliente-input" class="form-label">Nome do Cliente</label>
+            <input
+              type="text"
+              class="form-input"
+              id="venda-cliente-input"
+              list="venda-clientes-datalist"
+              placeholder="Digite ou selecione o cliente..."
+            >
+            <datalist id="venda-clientes-datalist"></datalist>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Produtos em Estoque na Loja</label>
+            <div id="venda-produtos-lista" class="sale-products-list"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="venda-pagamento-input" class="form-label">Forma de Pagamento</label>
+            <select class="form-input" id="venda-pagamento-input">
+              <option value="PIX">PIX</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Cartão de Débito">Cartão de Débito</option>
+              <option value="Dinheiro">Dinheiro</option>
+              <option value="Boleto Bancário">Boleto Bancário</option>
+              <option value="Transferência Bancária">Transferência Bancária</option>
+            </select>
+          </div>
+
+          <div class="calc-preview-box">
+            <div class="calc-row">
+              <span>Itens selecionados:</span>
+              <strong id="venda-itens-resumo">0 itens</strong>
+            </div>
+            <div class="calc-row">
+              <span>Forma de pagamento:</span>
+              <span id="venda-pagamento-resumo" class="calc-profit-text">PIX</span>
+            </div>
+            <div class="calc-row calc-row-total">
+              <span>Valor Total da Venda:</span>
+              <strong id="venda-total-calculado">R$ 0,00</strong>
+            </div>
+          </div>
         </div>
       </div>
       <div class="modal-actions">
